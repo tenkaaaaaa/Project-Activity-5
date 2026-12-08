@@ -1,0 +1,214 @@
+﻿Connecting to devnetsandboxiosxec8k.cisco.com:830 over NETCONF (SSH)...
+
+======================================================================
+ YANG models supported by the device
+======================================================================
+  [OK]      ietf-interfaces (revision 2014-05-08)
+  [OK]      ietf-ip (revision 2014-06-16)
+  [OK]      Cisco-IOS-XE-native (revision 2024-08-01)
+  (616 YANG modules supported in total)
+
+======================================================================
+ STEP 1 - Current running-config (BEFORE changes)
+======================================================================
+  Hostname : Router
+  Banner   : (none)
+  Interfaces:
+    Name                   Enabled  IPv4               Description
+    GigabitEthernet1       true     10.10.20.148       
+    GigabitEthernet2       true                        
+    GigabitEthernet2.100   true                        
+    GigabitEthernet3       true                        
+    GigabitEthernet3.10    true     192.168.10.1       VLAN 10 - SALES
+    GigabitEthernet3.100   true                        
+    GigabitEthernet3.110   true     192.168.110.1      VLAN 110
+    GigabitEthernet3.120   true     192.168.120.1      VLAN 120
+    GigabitEthernet3.130   true     192.168.130.1      VLAN 130
+    GigabitEthernet3.210   true                        VLAN 210 - STUDENTEN
+    GigabitEthernet3.220   true                        VLAN 220 - DOCENTEN
+    GigabitEthernet3.230   true                        VLAN 230 - SERVERS
+    GigabitEthernet3.901   true     192.0.2.1          HOSTFILE parser test
+    Loopback1              true     10.1.1.1           My NETCONF loopback
+    Loopback2              true     10.57.2.1          My second RESTCONF loopback
+    Loopback3              true     10.57.3.1          
+    Loopback4              true     10.57.4.1          Lab03 Loopback 4
+    Loopback5              true     10.57.5.1          My first RESTCONF loopback
+    Loopback6              true     10.57.6.1          My second RESTCONF loopback
+    Loopback22             true     10.2.1.1           My second RESTCONF loopback
+    Loopback80             true     192.168.2.80       
+    Loopback99             true     192.168.99.1       Yakozwe_na_Python_Netmiko
+    Loopback101            true     10.101.1.1         My first RESTCONF loopback
+    Loopback102            true     10.102.1.1         My second RESTCONF loopback
+    Loopback771            true     10.77.1.1          My first RESTCONF loopback
+    Loopback772            true     10.77.2.1          My second RESTCONF loopback
+    Loopback2255           true                        *****Created using APIs*****
+    Loopback12354          true     1.2.35.4           Added with RESTCONF by igte
+
+  Full running-config saved to:   C:\Users\Austin\Downloads\Python Projects\NetconfAutomation\output\running_config_before_full.xml
+  Focused running-config saved to: C:\Users\Austin\Downloads\Python Projects\NetconfAutomation\output\running_config_before.xml
+
+======================================================================
+ STEP 2 - Applying three configuration changes (NETCONF <edit-config>)
+======================================================================
+
+  Change 1: Create Loopback2026 (10.20.26.1/255.255.255.255)
+  Payload sent:
+    <?xml version="1.0" ?>
+    <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+      <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+        <interface>
+          <name>Loopback2026</name>
+          <description>Created by L1 NETCONF automation</description>
+          <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
+          <enabled>true</enabled>
+          <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+            <address>
+              <ip>10.20.26.1</ip>
+              <netmask>255.255.255.255</netmask>
+            </address>
+          </ipv4>
+        </interface>
+      </interfaces>
+    </config>
+  Result: <ok/>
+
+  Change 2: Set description on GigabitEthernet2
+  Payload sent:
+    <?xml version="1.0" ?>
+    <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+      <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+        <interface>
+          <name>GigabitEthernet2</name>
+          <description>Customer link - updated by L1 via NETCONF</description>
+        </interface>
+      </interfaces>
+    </config>
+  Result: <ok/>
+
+  Change 3: Set MOTD login banner
+  Payload sent:
+    <?xml version="1.0" ?>
+    <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+      <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+        <banner>
+          <motd>
+            <banner>Authorized access only! This device is managed by NETCONF automation.</banner>
+          </motd>
+        </banner>
+      </native>
+    </config>
+  Result: <ok/>
+
+======================================================================
+ STEP 3 - Verifying each change
+======================================================================
+  [PASS] Loopback2026 exists with IP 10.20.26.1  -> found ip=10.20.26.1
+  [PASS] GigabitEthernet2 description updated  -> found 'Customer link - updated by L1 via NETCONF'
+  [PASS] MOTD banner set  -> found 'Authorized access only! This device is managed by NETCONF automation.'
+
+======================================================================
+ STEP 4 - New running-config (AFTER changes)
+======================================================================
+  Hostname : Router
+  Banner   : Authorized access only! This device is managed by NETCONF automation.
+  Interfaces:
+    Name                   Enabled  IPv4               Description
+    GigabitEthernet1       true     10.10.20.148       
+    GigabitEthernet2       true                        Customer link - updated by L1 via NETCONF
+    GigabitEthernet2.100   true                        
+    GigabitEthernet3       true                        
+    GigabitEthernet3.10    true     192.168.10.1       VLAN 10 - SALES
+    GigabitEthernet3.100   true                        
+    GigabitEthernet3.110   true     192.168.110.1      VLAN 110
+    GigabitEthernet3.120   true     192.168.120.1      VLAN 120
+    GigabitEthernet3.130   true     192.168.130.1      VLAN 130
+    GigabitEthernet3.210   true                        VLAN 210 - STUDENTEN
+    GigabitEthernet3.220   true                        VLAN 220 - DOCENTEN
+    GigabitEthernet3.230   true                        VLAN 230 - SERVERS
+    GigabitEthernet3.901   true     192.0.2.1          HOSTFILE parser test
+    Loopback1              true     10.1.1.1           My NETCONF loopback
+    Loopback2              true     10.57.2.1          My second RESTCONF loopback
+    Loopback3              true     10.57.3.1          
+    Loopback4              true     10.57.4.1          Lab03 Loopback 4
+    Loopback5              true     10.57.5.1          My first RESTCONF loopback
+    Loopback6              true     10.57.6.1          My second RESTCONF loopback
+    Loopback22             true     10.2.1.1           My second RESTCONF loopback
+    Loopback80             true     192.168.2.80       
+    Loopback99             true     192.168.99.1       Yakozwe_na_Python_Netmiko
+    Loopback101            true     10.101.1.1         My first RESTCONF loopback
+    Loopback102            true     10.102.1.1         My second RESTCONF loopback
+    Loopback771            true     10.77.1.1          My first RESTCONF loopback
+    Loopback772            true     10.77.2.1          My second RESTCONF loopback
+    Loopback2026           true     10.20.26.1         Created by L1 NETCONF automation
+    Loopback2255           true                        *****Created using APIs*****
+    Loopback12354          true     1.2.35.4           Added with RESTCONF by igte
+
+  Full running-config saved to:   C:\Users\Austin\Downloads\Python Projects\NetconfAutomation\output\running_config_after_full.xml
+  Focused running-config saved to: C:\Users\Austin\Downloads\Python Projects\NetconfAutomation\output\running_config_after.xml
+
+======================================================================
+ Running-config differences (before -> after)
+======================================================================
+--- running-config BEFORE
++++ running-config AFTER
+@@ -7,6 +7,9 @@
+ Odisee netwerklab - beheerd via Ansible (group_vars)
+ </banner>
+       </login>
++      <motd>
++        <banner>Authorized access only! This device is managed by NETCONF automation.</banner>
++      </motd>
+     </banner>
+     <hostname>Router</hostname>
+   </native>
+@@ -30,6 +33,7 @@
+     </interface>
+     <interface>
+       <name>GigabitEthernet2</name>
++      <description>Customer link - updated by L1 via NETCONF</description>
+       <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:ethernetCsmacd</type>
+       <enabled>true</enabled>
+       <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+@@ -313,6 +317,19 @@
+       <ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+     </interface>
+     <interface>
++      <name>Loopback2026</name>
++      <description>Created by L1 NETCONF automation</description>
++      <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
++      <enabled>true</enabled>
++      <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
++        <address>
++          <ip>10.20.26.1</ip>
++          <netmask>255.255.255.255</netmask>
++        </address>
++      </ipv4>
++      <ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
++    </interface>
++    <interface>
+       <name>Loopback2255</name>
+       <description>*****Created using APIs*****</description>
+       <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
+
+======================================================================
+ STEP 5 - Sending notification to WebEx SE Teams space
+======================================================================
+  Message sent (id Y2lzY29zcGFyazovL3Vy...)
+
+  Message content:
+    **Network change notification - SUCCESS ✅**
+    
+    **Device:** devnetsandboxiosxec8k.cisco.com
+    **Time:** 2026-12-04 18:33:27
+    **Method:** NETCONF + YANG (ietf-interfaces, ietf-ip, Cisco-IOS-XE-native)
+    
+    **Changes applied and verified:**
+    - ✅ Loopback2026 exists with IP 10.20.26.1
+    - ✅ GigabitEthernet2 description updated
+    - ✅ MOTD banner set
+    
+    _Sent automatically by the DEVASC DevOps Team L1 automation tool._
+
+======================================================================
+ Done. All output files are in the 'output' folder.
+======================================================================
